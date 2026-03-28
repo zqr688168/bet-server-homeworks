@@ -1,5 +1,7 @@
 # Bet server (JDK HttpServer)
 
+Local development targets **JDK 17** — use that `javac` / `java` when building and running from source.
+
 **Windows:** `build.bat` then `run.bat` (default port 8001, or `run.bat 9000`).
 
 **Linux / macOS:** `chmod +x build.sh run.sh` once, then `./build.sh` and `./run.sh` (or `./run.sh 9000`). Same jar name in the project root.
