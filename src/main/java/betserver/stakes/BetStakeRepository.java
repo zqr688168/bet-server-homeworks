@@ -3,6 +3,7 @@ package betserver.stakes;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -22,6 +23,8 @@ public final class BetStakeRepository {
             return "";
         }
 
+        List<Map.Entry<Integer, Integer>> snapshot = new ArrayList<>(byCustomer.entrySet());
+
         Comparator<StakeEntry> byStakeDesc = (a, b) -> {
             int cmp = Integer.compare(b.stake, a.stake);
             if (cmp != 0) return cmp;
@@ -35,7 +38,7 @@ public final class BetStakeRepository {
         };
 
         PriorityQueue<StakeEntry> heap = new PriorityQueue<>(20, worstFirst);
-        for (var e : byCustomer.entrySet()) {
+        for (var e : snapshot) {
             StakeEntry entry = new StakeEntry(e.getKey(), e.getValue());
             if (heap.size() < 20) {
                 heap.add(entry);
